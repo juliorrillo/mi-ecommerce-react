@@ -1,3 +1,5 @@
+import { Badge } from 'react-bootstrap';
+import { FaShoppingCart } from 'react-icons/fa';
 import { useCart } from '../../context/CartContext';
 
 export default function CartWidget() {
@@ -5,21 +7,14 @@ export default function CartWidget() {
   const totalItems = getCartQuantity();
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '18px' }}>
-      <span>🛒</span>
-      {/* Solo mostramos el número si hay más de 0 productos */}
+    <span className="d-inline-flex align-items-center gap-1 position-relative">
+      <FaShoppingCart size={22} aria-hidden="true" />
+      <span className="d-md-none ms-1">Carrito</span>
       {totalItems > 0 && (
-        <span style={{ 
-          backgroundColor: '#ff4d4d', 
-          color: 'white', 
-          borderRadius: '50%', 
-          padding: '2px 6px', 
-          fontSize: '14px', 
-          fontWeight: 'bold' 
-        }}>
+        <Badge pill bg="danger">
           {totalItems}
-        </span>
+        </Badge>
       )}
-    </div>
+    </span>
   );
 }

@@ -1,34 +1,19 @@
 .card {
-  border: 1px solid #ccc;
-  padding: 15px;
-  border-radius: 8px;
-  text-align: center;
-  width: 200px;
-  background-color: white;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-  transition: transform 0.2s ease;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card:hover {
   transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
 }
 
 .image {
   width: 100%;
-  border-radius: 4px;
-}
-
-.button {
-  display: inline-block;
-  padding: 8px 12px;
-  background-color: #8DE2D6;
-  color: black;
-  text-decoration: none;
-  border-radius: 4px;
-  font-weight: bold;
-  margin-top: 10px;
-}
-
-.button:hover {
-  background-color: #7ac3b7;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background-color: #f8f9fa;
+  padding: 10px;
 }

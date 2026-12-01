@@ -1,16 +1,22 @@
+import { Suspense } from 'react';
+import { Outlet } from 'react-router-dom';
+import { ToastContainer } from 'react-toastify';
 import Header from './Header';
 import Footer from './Footer';
-import { Outlet } from 'react-router-dom';
+import Cargando from '../ui/Cargando';
 
 export default function Layout() {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+    <div className="d-flex flex-column min-vh-100">
       <Header />
-      <main style={{ flexGrow: 1, padding: '20px' }}>
-        {/* Aquí se renderizará el componente de la ruta activa */}
-        <Outlet />
+      <main className="flex-grow-1">
+        {/* Acá se renderiza el componente de la ruta activa */}
+        <Suspense fallback={<Cargando />}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
+      <ToastContainer position="bottom-right" autoClose={2500} newestOnTop />
     </div>
   );
 }

@@ -1,0 +1,33 @@
+// Reglas sugeridas para Firestore (pegalas en Firestore Database → Reglas).
+// El "modo de prueba" vence a los 30 días; estas reglas aplican los mismos
+// permisos que la app: cualquiera lee productos y equipo, solo el admin escribe.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function esAdmin() {
+      return request.auth != null
+        && get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.rol == 'admin';
+    }
+
+    match /productos/{id} {
+      allow read: if true;
+      allow write: if esAdmin();
+    }
+
+    match /equipo/{id} {
+      allow read: if true;
+      allow write: if esAdmin();
+    }
+
+    match /cupones/{id} {
+      allow read, write: if esAdmin();
+    }
+
+    // Cada usuario puede leer su propio rol; los roles se asignan desde la consola
+    match /usuarios/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+  }
+}

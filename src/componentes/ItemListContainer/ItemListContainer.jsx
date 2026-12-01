@@ -1,35 +1,46 @@
+// Catálogo local (productos.json) con grilla mobile-first y búsqueda (Clases 13 y 14)
 import { useState, useEffect } from 'react';
+import { Container, Row, Col, Alert } from 'react-bootstrap';
 import Item from '../Productos/Item';
+import Cargando from '../ui/Cargando';
+import BarraBusqueda from '../ui/BarraBusqueda';
+import Seo from '../ui/Seo';
+import { useSearch, filtrarPorNombre } from '../../context/SearchContext';
 
 export default function ItemListContainer() {
-  // Estados para guardar los productos y manejar la carga
   const [productos, setProductos] = useState([]);
   const [cargando, setCargando] = useState(true);
+  const { busqueda } = useSearch();
 
   useEffect(() => {
-    // Simulamos la llamada a la API apuntando a nuestro archivo en public/
     fetch('/data/productos.json')
       .then((respuesta) => respuesta.json())
-      .then((datos) => {
-        setProductos(datos);
-      })
-      .catch((error) => console.error("Error al cargar:", error))
+      .then((datos) => setProductos(datos))
+      .catch((error) => console.error('Error al cargar:', error))
       .finally(() => setCargando(false));
-  }, []); // El array vacío asegura que se ejecute solo una vez al montar
+  }, []);
 
-  if (cargando) {
-    return <h2 style={{ textAlign: 'center' }}>Cargando catálogo...</h2>;
-  }
+  const productosFiltrados = filtrarPorNombre(productos, busqueda);
 
   return (
-    <div>
-      <h2 style={{ textAlign: 'center' }}>Nuestro Catálogo</h2>
-      <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', justifyContent: 'center' }}>
-        {/* Mapeamos el array de productos y por cada uno renderizamos un Item */}
-        {productos.map((prod) => (
-          <Item key={prod.id} {...prod} />
-        ))}
-      </div>
-    </div>
+    <Container className="py-4">
+      <Seo titulo="Catálogo" descripcion="Notebooks, monitores y teclados al mejor precio." />
+      <h1 className="mb-4">Nuestro catálogo</h1>
+      <BarraBusqueda />
+
+      {cargando ? (
+        <Cargando texto="Cargando catálogo..." />
+      ) : productosFiltrados.length === 0 ? (
+        <Alert variant="light">No encontramos productos que coincidan con "{busqueda}".</Alert>
+      ) : (
+        <Row>
+          {productosFiltrados.map((prod) => (
+            <Col key={prod.id} xs={12} sm={6} lg={4} className="mb-4">
+              <Item producto={prod} linkDetalle={`/producto/${prod.id}`} />
+            </Col>
+          ))}
+        </Row>
+      )}
+    </Container>
   );
 }

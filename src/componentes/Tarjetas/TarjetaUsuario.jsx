@@ -1,15 +1,26 @@
-export default function TarjetaUsuario({ nombre, profesion }) {
+// Tarjeta de contacto de un integrante del equipo (ejercicio Clase 9)
+import { FaLinkedin } from 'react-icons/fa';
+
+export default function TarjetaUsuario({ nombre, rol, fotoURL, linkedinURL }) {
   return (
-    <div style={{
-      border: '1px solid #ccc',
-      borderRadius: '8px',
-      padding: '10px',
-      margin: '10px',
-      backgroundColor: 'white',
-      minWidth: '150px'
-    }}>
-      <h3 style={{ margin: '0 0 5px 0' }}>{nombre}</h3>
-      <p style={{ margin: 0, fontSize: '14px', color: '#555' }}>{profesion}</p>
+    <div className="tarjeta-equipo h-100">
+      <img src={fotoURL} alt={`Foto de ${nombre}`} className="tarjeta-equipo__foto" loading="lazy" />
+      <div className="text-start">
+        <h3 className="h6 m-0">{nombre}</h3>
+        <p className="small text-muted m-0">{rol}</p>
+        {linkedinURL && (
+          <a
+            href={linkedinURL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="small"
+            aria-label={`Perfil de LinkedIn de ${nombre}`}
+          >
+            <FaLinkedin className="me-1" aria-hidden="true" />
+            LinkedIn
+          </a>
+        )}
+      </div>
     </div>
   );
 }

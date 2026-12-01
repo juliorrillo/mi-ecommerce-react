@@ -17,33 +17,52 @@ export const CartProvider = ({ children }) => {
   const [cart, setCart] = useState([]);
 
   const addToCart = (product, quantity) => {
-    const itemInCart = cart.find(item => item.id === product.id);
-    if (itemInCart) {
-      const updatedCart = cart.map(item =>
-        item.id === product.id
-          ? { ...item, quantity: item.quantity + quantity }
-          : item
-      );
-      setCart(updatedCart);
-    } else {
-      setCart(prevCart => [...prevCart, { ...product, quantity }]);
-    }
+    setCart((prevCart) => {
+      const itemInCart = prevCart.find((item) => item.id === product.id);
+      if (itemInCart) {
+        return prevCart.map((item) =>
+          item.id === product.id ? { ...item, quantity: item.quantity + quantity } : item
+        );
+      }
+      return [...prevCart, { ...product, quantity }];
+    });
   };
+
+  // Clase 9: cantidad de un producto que ya está en el carrito
+  const getCantidadActual = (productId) => {
+    const item = cart.find((item) => item.id === productId);
+    return item ? item.quantity : 0;
+  };
+
+  // Clase 9: eliminar un producto específico
+  const removeItem = (productId) => {
+    setCart((prevCart) => prevCart.filter((item) => item.id !== productId));
+  };
+
+  // Clase 9: verificar si un producto ya está en el carrito
+  const isInCart = (productId) => cart.some((item) => item.id === productId);
 
   const clearCart = () => {
     setCart([]);
   };
 
-  const getCartQuantity = () => {
-    return cart.reduce((acc, item) => acc + item.quantity, 0);
-  };
+  const getCartQuantity = () => cart.reduce((acc, item) => acc + item.quantity, 0);
 
-  const getCartTotal = () => {
-    return cart.reduce((acc, item) => acc + item.precio * item.quantity, 0);
-  };
+  const getCartTotal = () => cart.reduce((acc, item) => acc + item.precio * item.quantity, 0);
 
   return (
-    <CartContext.Provider value={{ cart, addToCart, clearCart, getCartQuantity, getCartTotal }}>
+    <CartContext.Provider
+      value={{
+        cart,
+        addToCart,
+        getCantidadActual,
+        removeItem,
+        isInCart,
+        clearCart,
+        getCartQuantity,
+        getCartTotal,
+      }}
+    >
       {children}
     </CartContext.Provider>
   );
