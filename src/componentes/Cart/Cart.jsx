@@ -1,15 +1,50 @@
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Container, Table, Button, Alert } from 'react-bootstrap';
-import { FaTrash, FaCheck, FaShoppingBag } from 'react-icons/fa';
+import { Container, Table, Button, Alert, Form, InputGroup, Spinner } from 'react-bootstrap';
+import { FaTrash, FaCheck, FaShoppingBag, FaTicketAlt, FaTimes } from 'react-icons/fa';
 import { toast } from 'react-toastify';
+import { collection, getDocs, query, where } from 'firebase/firestore';
+import { db, COLECCION_CUPONES } from '../../firebase/config';
 import { useCart } from '../../context/CartContext';
 import { BotonEliminar, Panel } from '../ui/Estilos';
 import Seo from '../ui/Seo';
 import { formatearPrecio } from '../../utils/formato';
 
 export default function Cart() {
-  const { cart, clearCart, getCartTotal, removeItem } = useCart();
+  const { cart, clearCart, getCartTotal, removeItem, cupon, aplicarCupon, quitarCupon, getDescuento, getTotalConDescuento } =
+    useCart();
   const navigate = useNavigate();
+  const [codigo, setCodigo] = useState('');
+  const [buscandoCupon, setBuscandoCupon] = useState(false);
+  const [errorCupon, setErrorCupon] = useState(null);
+
+  // Busca el cupón en Firestore por su código y, si existe, lo aplica
+  const manejarCupon = async (e) => {
+    e.preventDefault();
+    const codigoLimpio = codigo.trim().toUpperCase();
+    setErrorCupon(null);
+    if (codigoLimpio === '') {
+      setErrorCupon('Ingresá el código del cupón.');
+      return;
+    }
+    setBuscandoCupon(true);
+    try {
+      const resp = await getDocs(query(collection(db, COLECCION_CUPONES), where('codigo', '==', codigoLimpio)));
+      if (resp.empty) {
+        setErrorCupon('El cupón no existe.');
+        return;
+      }
+      const { porcentaje } = resp.docs[0].data();
+      aplicarCupon({ codigo: codigoLimpio, porcentaje: Number(porcentaje) });
+      setCodigo('');
+      toast.success(`Cupón ${codigoLimpio} aplicado: ${porcentaje}% de descuento`);
+    } catch (error) {
+      console.error(error);
+      setErrorCupon('No pudimos validar el cupón. Intentá de nuevo.');
+    } finally {
+      setBuscandoCupon(false);
+    }
+  };
 
   const finalizarCompra = () => {
     toast.success('¡Gracias por tu compra!');
@@ -81,18 +116,62 @@ export default function Cart() {
           </tbody>
         </Table>
 
-        <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mt-3">
-          <h2 className="h4 m-0">Total a pagar: {formatearPrecio(getCartTotal())}</h2>
-          <div className="d-flex flex-column flex-sm-row gap-2">
-            <Button variant="outline-danger" onClick={vaciarCarrito}>
-              <FaTrash className="me-2" />
-              Vaciar carrito
-            </Button>
-            <Button variant="success" size="lg" onClick={finalizarCompra}>
-              <FaCheck className="me-2" />
-              Finalizar compra
-            </Button>
+        <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-start gap-3 mt-3">
+          <div style={{ maxWidth: 360 }} className="w-100">
+            {cupon ? (
+              <Alert variant="success" className="d-flex justify-content-between align-items-center py-2 m-0">
+                <span>
+                  <FaTicketAlt className="me-2" aria-hidden="true" />
+                  Cupón <strong>{cupon.codigo}</strong> ({cupon.porcentaje}% OFF)
+                </span>
+                <Button variant="link" size="sm" className="text-danger p-0" onClick={quitarCupon} aria-label="Quitar cupón">
+                  <FaTimes />
+                </Button>
+              </Alert>
+            ) : (
+              <Form onSubmit={manejarCupon} noValidate>
+                <Form.Label htmlFor="cupon-codigo" className="small mb-1">
+                  ¿Tenés un cupón?
+                </Form.Label>
+                <InputGroup>
+                  <Form.Control
+                    id="cupon-codigo"
+                    placeholder="Código"
+                    value={codigo}
+                    onChange={(e) => setCodigo(e.target.value)}
+                    isInvalid={Boolean(errorCupon)}
+                  />
+                  <Button type="submit" variant="outline-primary" disabled={buscandoCupon}>
+                    {buscandoCupon ? <Spinner as="span" animation="border" size="sm" role="status" aria-label="Validando" /> : 'Aplicar'}
+                  </Button>
+                  <Form.Control.Feedback type="invalid">{errorCupon}</Form.Control.Feedback>
+                </InputGroup>
+              </Form>
+            )}
           </div>
+
+          <div className="text-md-end">
+            {cupon && (
+              <>
+                <p className="m-0">Subtotal: {formatearPrecio(getCartTotal())}</p>
+                <p className="m-0 text-success">
+                  Descuento ({cupon.porcentaje}%): −{formatearPrecio(getDescuento())}
+                </p>
+              </>
+            )}
+            <h2 className="h4 m-0">Total a pagar: {formatearPrecio(getTotalConDescuento())}</h2>
+          </div>
+        </div>
+
+        <div className="d-flex flex-column flex-sm-row justify-content-end gap-2 mt-3">
+          <Button variant="outline-danger" onClick={vaciarCarrito}>
+            <FaTrash className="me-2" />
+            Vaciar carrito
+          </Button>
+          <Button variant="success" size="lg" onClick={finalizarCompra}>
+            <FaCheck className="me-2" />
+            Finalizar compra
+          </Button>
         </div>
       </Panel>
     </Container>

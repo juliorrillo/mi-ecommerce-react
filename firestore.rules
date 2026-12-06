@@ -17,8 +17,10 @@ service cloud.firestore {
       allow write: if esAdmin();
     }
 
+    // Cualquiera puede leer cupones (para aplicarlos en el carrito); solo el admin los crea o borra
     match /cupones/{id} {
-      allow read, write: if esAdmin();
+      allow read: if true;
+      allow write: if esAdmin();
     }
 
     // Cada usuario puede leer su propio rol; los roles se asignan desde la consola

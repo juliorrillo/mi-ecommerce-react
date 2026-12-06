@@ -13,6 +13,7 @@ export const useCart = () => {
 // 3. El componente Provider que envuelve a la app
 export const CartProvider = ({ children }) => {
   const [cart, setCart] = useState([]);
+  const [cupon, setCupon] = useState(null);
 
   const addToCart = (product, quantity) => {
     setCart((prevCart) => {
@@ -40,11 +41,21 @@ export const CartProvider = ({ children }) => {
 
   const clearCart = () => {
     setCart([]);
+    setCupon(null);
   };
 
   const getCartQuantity = () => cart.reduce((acc, item) => acc + item.quantity, 0);
 
   const getCartTotal = () => cart.reduce((acc, item) => acc + item.precio * item.quantity, 0);
+
+  // Cupón de descuento: { codigo, porcentaje }
+  const aplicarCupon = (nuevoCupon) => setCupon(nuevoCupon);
+
+  const quitarCupon = () => setCupon(null);
+
+  const getDescuento = () => (cupon ? (getCartTotal() * cupon.porcentaje) / 100 : 0);
+
+  const getTotalConDescuento = () => getCartTotal() - getDescuento();
 
   return (
     <CartContext.Provider
@@ -57,6 +68,11 @@ export const CartProvider = ({ children }) => {
         clearCart,
         getCartQuantity,
         getCartTotal,
+        cupon,
+        aplicarCupon,
+        quitarCupon,
+        getDescuento,
+        getTotalConDescuento,
       }}
     >
       {children}
