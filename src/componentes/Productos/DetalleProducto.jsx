@@ -29,6 +29,11 @@ export default function DetalleProducto({ producto, volverA }) {
               {producto.categoria}
             </Badge>
           )}
+          {producto.oferta && (
+            <Badge bg="danger" className="mb-2 ms-2">
+              Oferta
+            </Badge>
+          )}
           <h1 className="h2">{producto.nombre}</h1>
           <p className="fs-3 fw-bold">{formatearPrecio(producto.precio)}</p>
           <p className="text-muted">Stock disponible: {producto.stock}</p>

@@ -1,4 +1,3 @@
-// Registro de nuevos usuarios (Clase 12)
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Container, Form, Button, Alert, Spinner } from 'react-bootstrap';

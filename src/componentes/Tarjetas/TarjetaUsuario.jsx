@@ -1,4 +1,3 @@
-// Tarjeta de contacto de un integrante del equipo (ejercicio Clase 9)
 import { FaLinkedin } from 'react-icons/fa';
 
 export default function TarjetaUsuario({ nombre, rol, fotoURL, linkedinURL }) {

@@ -1,4 +1,3 @@
-// src/context/SearchContext.jsx (Clase 13: búsqueda global)
 import { createContext, useState, useContext } from 'react';
 
 const SearchContext = createContext();

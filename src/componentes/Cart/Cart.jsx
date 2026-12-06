@@ -1,4 +1,3 @@
-// Carrito con renderizado condicional, eliminar producto y finalizar compra (Clase 9)
 import { Link, useNavigate } from 'react-router-dom';
 import { Container, Table, Button, Alert } from 'react-bootstrap';
 import { FaTrash, FaCheck, FaShoppingBag } from 'react-icons/fa';
@@ -34,7 +33,7 @@ export default function Cart() {
           <FaShoppingBag size={48} className="mb-3 text-muted" aria-hidden="true" />
           <h1 className="h3">El carrito está vacío</h1>
           <p>Agregá productos para continuar la compra.</p>
-          <Button as={Link} to="/productos-nacionales" variant="primary">
+          <Button as={Link} to="/productos" variant="primary">
             Ver productos
           </Button>
         </Alert>

@@ -1,4 +1,3 @@
-// Indicador de carga con el Spinner de React-Bootstrap (Clase 14)
 import { Spinner } from 'react-bootstrap';
 
 export default function Cargando({ texto = 'Cargando...' }) {

@@ -1,7 +1,6 @@
-// Panel de gestión de productos: listar, crear, editar y eliminar (Clases 10, 11, 13 y 14)
 import { useState, useEffect } from 'react';
 import { collection, getDocs, deleteDoc, doc } from 'firebase/firestore';
-import { Container, Row, Col, Alert } from 'react-bootstrap';
+import { Container, Row, Col, Alert, Badge } from 'react-bootstrap';
 import { FaEdit, FaTrash } from 'react-icons/fa';
 import { toast } from 'react-toastify';
 import { db, COLECCION_PRODUCTOS } from '../../firebase/config';
@@ -35,7 +34,6 @@ const Gestion = () => {
       })
       .finally(() => setCargando(false));
 
-  // Cargamos los productos una sola vez al montar
   useEffect(() => {
     recargar();
   }, []);
@@ -57,7 +55,6 @@ const Gestion = () => {
     if (!confirmacion) return;
     try {
       await deleteDoc(doc(db, COLECCION_PRODUCTOS, prod.id));
-      // Actualizamos el estado local para que desaparezca de la lista
       setProductos((actuales) => actuales.filter((p) => p.id !== prod.id));
       if (productoAEditar?.id === prod.id) setProductoAEditar(null);
       toast.success('Producto eliminado.');
@@ -99,6 +96,7 @@ const Gestion = () => {
                 >
                   <ProductoInfo>
                     <strong>{prod.nombre}</strong>
+                    {prod.oferta && <Badge bg="danger" className="ms-2">Oferta</Badge>}
                     <br />
                     <small className="text-muted">
                       {prod.categoria} · {formatearPrecio(prod.precio)} · Stock: {prod.stock}

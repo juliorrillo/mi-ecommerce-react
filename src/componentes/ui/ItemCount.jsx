@@ -1,6 +1,3 @@
-// Contador para agregar productos al carrito (Clase 9).
-// Muestra cuántas unidades ya están en el carrito (dato global del CartContext)
-// y el contador local define cuántas se suman en el próximo clic.
 import { useState } from 'react';
 import { Button, ButtonGroup, Badge } from 'react-bootstrap';
 import { FaMinus, FaPlus, FaCartPlus } from 'react-icons/fa';

@@ -8,10 +8,15 @@ import { formatearPrecio } from '../../utils/formato';
 import styles from './Item.module.css';
 
 export default function Item({ producto, linkDetalle }) {
-  const { nombre, precio, stock, imagen, categoria } = producto;
+  const { nombre, precio, stock, imagen, categoria, oferta } = producto;
 
   return (
-    <Card className={`h-100 ${styles.card}`}>
+    <Card className={`h-100 position-relative ${styles.card}`}>
+      {oferta && (
+        <Badge bg="danger" className="position-absolute top-0 end-0 m-2 fs-6 shadow-sm" style={{ zIndex: 1 }}>
+          Oferta
+        </Badge>
+      )}
       <Link to={linkDetalle} aria-label={`Ver detalle de ${nombre}`}>
         <Card.Img variant="top" src={imagen} alt={nombre} className={styles.image} loading="lazy" />
       </Link>

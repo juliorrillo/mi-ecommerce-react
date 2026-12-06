@@ -1,4 +1,3 @@
-// src/context/AuthContext.jsx (Clase 12)
 import { createContext, useState, useContext, useEffect } from 'react';
 import {
   onAuthStateChanged,
@@ -33,8 +32,6 @@ export const AuthProvider = ({ children }) => {
   const logout = () => signOut(auth);
 
   useEffect(() => {
-    // onAuthStateChanged es el observador de Firebase: avisa cada vez
-    // que alguien inicia o cierra sesión.
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
       if (currentUser) {
         // Buscamos el rol del usuario en la colección "usuarios" (ID del documento = UID).
@@ -60,6 +57,5 @@ export const AuthProvider = ({ children }) => {
 
   const value = { user, loading, signup, login, logout };
 
-  // No renderizamos la app hasta saber si hay alguien logueado
   return <AuthContext.Provider value={value}>{!loading && children}</AuthContext.Provider>;
 };

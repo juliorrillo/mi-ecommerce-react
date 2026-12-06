@@ -1,5 +1,3 @@
-// Contenedor con la lógica del formulario de productos (Clases 10 y 11):
-// alta con addDoc, edición con updateDoc y validación antes de enviar.
 import { useState, useEffect } from 'react';
 import { collection, addDoc, updateDoc, doc } from 'firebase/firestore';
 import { toast } from 'react-toastify';
@@ -12,8 +10,10 @@ const estadoInicialForm = {
   precio: '',
   stock: '',
   imagen: '',
+  oferta: false,
 };
 
+// Opcional: si está configurada, el formulario también permite subir archivos a Imgbb
 const IMGBB_API_KEY = import.meta.env.VITE_IMGBB_API_KEY;
 
 // Sube una imagen a Imgbb y devuelve su URL pública
@@ -41,7 +41,7 @@ function validar(datos, tieneArchivo) {
   if (datos.stock === '' || !Number.isInteger(stock) || stock < 0) {
     return 'El stock debe ser un número entero, cero o mayor.';
   }
-  if (!tieneArchivo && datos.imagen.trim() === '') return 'Agregá una imagen (URL o archivo).';
+  if (!tieneArchivo && datos.imagen.trim() === '') return 'Ingresá la URL de la imagen del producto.';
   return null;
 }
 
@@ -54,9 +54,9 @@ export default function FormularioContainer({ productoAEditar, onGuardado, onCan
   // Clase 11: cuando cambia el producto a editar, poblamos (o reseteamos) el formulario
   useEffect(() => {
     if (productoAEditar) {
-      const { nombre = '', categoria = '', precio = '', stock = '', imagen = '' } = productoAEditar;
+      const { nombre = '', categoria = '', precio = '', stock = '', imagen = '', oferta = false } = productoAEditar;
       // eslint-disable-next-line react-hooks/set-state-in-effect -- sincronización pedida en la consigna
-      setDatosForm({ nombre, categoria, precio: String(precio), stock: String(stock), imagen });
+      setDatosForm({ nombre, categoria, precio: String(precio), stock: String(stock), imagen, oferta: Boolean(oferta) });
     } else {
       setDatosForm(estadoInicialForm);
     }
@@ -65,8 +65,8 @@ export default function FormularioContainer({ productoAEditar, onGuardado, onCan
   }, [productoAEditar]);
 
   const manejarCambio = (evento) => {
-    const { name, value } = evento.target;
-    setDatosForm((prev) => ({ ...prev, [name]: value }));
+    const { name, value, type, checked } = evento.target;
+    setDatosForm((prev) => ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
   };
 
   const manejarCambioImagen = (evento) => {
@@ -89,13 +89,13 @@ export default function FormularioContainer({ productoAEditar, onGuardado, onCan
       return;
     }
     if (imagenFile && !IMGBB_API_KEY) {
-      alert('Para subir archivos configurá VITE_IMGBB_API_KEY en .env.local, o pegá la URL de la imagen.');
+      alert('Para subir archivos falta configurar VITE_IMGBB_API_KEY en .env.local. Usá la URL de la imagen.');
       return;
     }
 
     setEnviando(true);
     try {
-      // Si se eligió un archivo lo subimos; si no, mantenemos la URL escrita
+      // Si se eligió un archivo (opcional) lo subimos a Imgbb; si no, usamos la URL escrita
       let urlImagen = datosForm.imagen.trim();
       if (imagenFile) urlImagen = await subirImagen(imagenFile);
 
@@ -105,6 +105,7 @@ export default function FormularioContainer({ productoAEditar, onGuardado, onCan
         precio: Number(datosForm.precio),
         stock: Number(datosForm.stock),
         imagen: urlImagen,
+        oferta: datosForm.oferta,
       };
 
       if (productoAEditar) {
@@ -138,6 +139,7 @@ export default function FormularioContainer({ productoAEditar, onGuardado, onCan
       enviando={enviando}
       inputKey={inputKey}
       categorias={categorias}
+      permiteSubirArchivo={Boolean(IMGBB_API_KEY)}
     />
   );
 }

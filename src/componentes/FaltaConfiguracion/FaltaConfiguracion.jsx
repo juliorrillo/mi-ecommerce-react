@@ -1,4 +1,3 @@
-// Se muestra cuando todavía no se cargaron las credenciales de Firebase en .env.local
 export default function FaltaConfiguracion() {
   return (
     <div className="container py-5" style={{ maxWidth: 680 }}>

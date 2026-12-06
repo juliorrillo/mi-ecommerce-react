@@ -1,8 +1,5 @@
-// src/componentes/ui/Estilos.js
-// Componentes con styled-components reutilizables (Clases 13 y 14).
 import styled from 'styled-components';
 
-// Botón base para las acciones de los paneles de gestión
 export const BotonAccion = styled.button`
   display: inline-flex;
   align-items: center;

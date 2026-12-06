@@ -1,4 +1,3 @@
-// Traduce los códigos de error de Firebase Authentication a mensajes en español
 const MENSAJES = {
   'auth/invalid-credential': 'Email o contraseña incorrectos.',
   'auth/wrong-password': 'Email o contraseña incorrectos.',

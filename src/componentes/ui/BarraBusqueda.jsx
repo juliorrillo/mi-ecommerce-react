@@ -1,4 +1,3 @@
-// Barra de búsqueda con ícono (Clase 13). Usa el SearchContext.
 import { InputGroup, Form, Button } from 'react-bootstrap';
 import { FaSearch, FaTimes } from 'react-icons/fa';
 import { useSearch } from '../../context/SearchContext';

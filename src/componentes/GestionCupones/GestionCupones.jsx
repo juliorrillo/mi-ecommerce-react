@@ -1,4 +1,3 @@
-// Gestión de cupones de descuento: crear, listar y eliminar (ejercicio Clase 10)
 import { useState, useEffect } from 'react';
 import { collection, getDocs, addDoc, deleteDoc, doc } from 'firebase/firestore';
 import { Container, Row, Col, Form, Button, Alert, Badge, InputGroup } from 'react-bootstrap';

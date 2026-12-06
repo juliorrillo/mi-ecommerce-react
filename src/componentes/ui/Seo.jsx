@@ -1,4 +1,3 @@
-// Título y descripción por página con React Helmet (Clase 13)
 import { Helmet } from 'react-helmet-async';
 
 const NOMBRE_TIENDA = 'TalentoLab E-Commerce';

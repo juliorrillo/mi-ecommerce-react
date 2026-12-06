@@ -1,9 +1,7 @@
 import { useState, useContext, createContext } from 'react';
 
-// 1. Creamos el contexto
 export const CartContext = createContext();
 
-// 2. Hook personalizado para usar el contexto fácilmente
 export const useCart = () => {
   const context = useContext(CartContext);
   if (!context) {
@@ -28,13 +26,11 @@ export const CartProvider = ({ children }) => {
     });
   };
 
-  // Clase 9: cantidad de un producto que ya está en el carrito
   const getCantidadActual = (productId) => {
     const item = cart.find((item) => item.id === productId);
     return item ? item.quantity : 0;
   };
 
-  // Clase 9: eliminar un producto específico
   const removeItem = (productId) => {
     setCart((prevCart) => prevCart.filter((item) => item.id !== productId));
   };

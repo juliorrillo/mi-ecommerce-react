@@ -1,5 +1,3 @@
-// Barra de navegación responsiva con React-Bootstrap (Clases 12, 13 y 14).
-// Cambia según si hay un usuario logueado y su rol.
 import { NavLink, useNavigate } from 'react-router-dom';
 import { Navbar, Nav, Container, NavDropdown, Button } from 'react-bootstrap';
 import { FaStore, FaUserCircle, FaSignInAlt, FaSignOutAlt, FaTools, FaTicketAlt, FaUserPlus } from 'react-icons/fa';
@@ -33,8 +31,8 @@ export default function Header() {
               <Nav.Link as={NavLink} to="/productos">
                 Productos
               </Nav.Link>
-              <Nav.Link as={NavLink} to="/productos-nacionales">
-                Nacionales
+              <Nav.Link as={NavLink} to="/nosotros">
+                Nosotros
               </Nav.Link>
               {/* Solo los administradores ven la gestión */}
               {user?.rol === 'admin' && (
